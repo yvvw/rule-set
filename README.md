@@ -1,6 +1,70 @@
-| 文件 | 作用 | 影响规则集 |
-| --- | --- | --- |
-| `resouces/direct.txt` | 额外追加的直连域名 | `cn`、`geolocation-cn` |
-| `resouces/direct-need-to-remove.txt` | 需要从直连候选中排除的域名 | `cn` |
-| `resouces/proxy.txt` | 额外追加的代理域名 | `geolocation-!cn` |
-| `resouces/proxy-need-to-remove.txt` | 需要从代理候选中排除的域名 | `geolocation-!cn` |
+# rule-set
+
+## 数据来源
+
+- **`geo/`**
+  - **`geo/geosite`**
+    - 默认分类：[v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)（`data/*`）
+    - `cn`
+      - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)（`rule/Clash/ChinaMax/ChinaMax_Domain.txt`）
+      - `resouces/direct.txt`、`resouces/direct-need-to-remove.txt`
+    - `geolocation-cn`
+      - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)（`data/geolocation-cn`）
+      - `resouces/direct.txt`
+    - `geolocation-!cn`
+      - [cokebar/gfwlist2dnsmasq](https://github.com/cokebar/gfwlist2dnsmasq)（`gfwlist2dnsmasq.sh`）
+      - [felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list)（`google.china.conf`、`apple.china.conf`）
+      - [Loyalsoldier/domain-list-custom](https://github.com/Loyalsoldier/domain-list-custom)（`release/geolocation-!cn.txt`）
+      - `resouces/proxy.txt`、`resouces/proxy-need-to-remove.txt`
+    - `google-cn`：[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list)（`google.china.conf`）
+    - `apple-cn`：[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list)（`apple.china.conf`）
+    - `gfw`
+      - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)（`data/gfw`）
+      - [cokebar/gfwlist2dnsmasq](https://github.com/cokebar/gfwlist2dnsmasq)（`gfwlist2dnsmasq.sh`）
+    - `win-spy`：[crazy-max/WindowsSpyBlocker](https://github.com/crazy-max/WindowsSpyBlocker)（`data/hosts/spy.txt`）
+    - `win-update`：[crazy-max/WindowsSpyBlocker](https://github.com/crazy-max/WindowsSpyBlocker)（`data/hosts/update.txt`）
+    - `win-extra`：[crazy-max/WindowsSpyBlocker](https://github.com/crazy-max/WindowsSpyBlocker)（`data/hosts/extra.txt`）
+    - `steam`
+      - [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)（`data/steam`）
+      - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)（`rule/Clash/SteamCN/SteamCN.list`）
+    - `biliintl`：[xishang0128/rules](https://github.com/xishang0128/rules)（`biliintl.list`）
+    - `onedrive`：[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)（`rule/Clash/OneDrive/OneDrive.list`）
+    - `sharepoint`：[xishang0128/rules](https://github.com/xishang0128/rules)（`sharepoint.list`）
+    - `tracker`
+      - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)（`rule/Clash/PrivateTracker/PrivateTracker.list`）
+      - [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection)（`all.txt`）
+    - `httpdns`：[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)（`rule/Clash/BlockHttpDNS/BlockHttpDNS.list`）
+  - **`geo/geoip`**
+    - [Loyalsoldier/geoip](https://github.com/Loyalsoldier/geoip)（`release/geoip.dat`）
+
+- **`geo-lite/`**
+  - **`geo-lite/geosite`**
+    - `biliintl`：[xishang0128/rules](https://github.com/xishang0128/rules)（`biliintl.list`）
+    - `ehentai`、`private`：[v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)（`data/ehentai`、`data/private`）
+    - 以下分类均来自 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)：
+      - `cn`：`rule/Clash/China/China_Domain.yaml`
+      - `abema`：`rule/Clash/AbemaTV/AbemaTV.yaml`
+      - `apple`：`rule/Clash/Apple/Apple_Classical.yaml`
+      - `applemusic`：`rule/Clash/AppleMusic/AppleMusic.yaml`
+      - `bilibili`：`rule/Clash/BiliBili/BiliBili.yaml`
+      - `bahamut`：`rule/Clash/Bahamut/Bahamut.yaml`
+      - `cloudflare`：`rule/Clash/Cloudflare/Cloudflare.yaml`
+      - `google`：`rule/Clash/Google/Google.yaml`
+      - `github`：`rule/Clash/GitHub/GitHub.yaml`
+      - `microsoft`：`rule/Clash/Microsoft/Microsoft.yaml`
+      - `netflix`：`rule/Clash/Netflix/Netflix.yaml`
+      - `openai`：`rule/Clash/OpenAI/OpenAI.yaml`
+      - `onedrive`：`rule/Clash/OneDrive/OneDrive.yaml`
+      - `pixiv`：`rule/Clash/Pixiv/Pixiv.yaml`
+      - `proxy`：`rule/Clash/ProxyLite/ProxyLite.yaml`
+      - `spotify`：`rule/Clash/Spotify/Spotify.yaml`
+      - `telegram`：`rule/Clash/Telegram/Telegram.yaml`
+      - `twitter`：`rule/Clash/Twitter/Twitter.yaml`
+      - `tiktok`：`rule/Clash/TikTok/TikTok.yaml`
+      - `youtube`：`rule/Clash/YouTube/YouTube.yaml`
+      - `proxymedia`：`rule/Clash/GlobalMedia/GlobalMedia.yaml`
+  - **`geo-lite/geoip`**
+    - [xishang0128/geoip](https://github.com/xishang0128/geoip)（`release/geoip.dat`）
+
+- **`asn/`**
+  - [xishang0128/geoip](https://github.com/xishang0128/geoip)（`release/GeoLite2-ASN.mmdb`）

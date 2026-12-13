@@ -54,7 +54,7 @@ DIRECT_EXCLUDE_RE = re.compile(r"google|manhua|ooklaserver|acg\.rip")
 
 def fetch_bytes(url: str, retries: int = 3, timeout: int = 30) -> bytes:
     """Download URL content as bytes with retry and exponential backoff."""
-    req = urllib.request.Request(url, headers={"User-Agent": "meta-rules-dat-builder"})
+    req = urllib.request.Request(url, headers={"User-Agent": "rule-set-builder"})
     last_err: Exception | None = None
     for attempt in range(retries):
         try:
