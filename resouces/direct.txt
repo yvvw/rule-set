@@ -92,9 +92,6 @@ fs-im-kefu.7moor-fs1.com
 discovery-announce-v4.syncthing.net
 discovery-lookup.syncthing.net
 
-# 1panel
-docker.1panel.live
-
 # huggingface 镜像
 hf-mirror.com
 
@@ -103,9 +100,7 @@ g.alchemy.com
 publicnode.com
 
 # tag
+tagss.pro
 tagss14.pro
-captive.apple.com
-msftconnecttest.com
-connect.rom.miui.com
-connectivitycheck.gstatic.com
-connectivitycheck.platform.hicloud.com
+tagxx.vip
+tagweb.vip
