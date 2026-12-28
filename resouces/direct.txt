@@ -104,3 +104,10 @@ tagss.pro
 tagss14.pro
 tagxx.vip
 tagweb.vip
+
+# phb
+pbh-btn.com
+
+# yt
+whalefx.com
+
